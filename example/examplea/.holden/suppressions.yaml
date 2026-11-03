@@ -1,0 +1,10 @@
+suppressions:
+  - policy_id: HLD_TF_041
+    resource_id: module.vpc_sc_bootstrap.google_access_context_manager_access_policy.default
+    reason: "Reusable bootstrap module: consumers must be able to terraform destroy the policy; prevent_destroy would force them to edit the module"
+    expires: "2027-02-01"
+
+  - policy_id: HLD_TF_041
+    resource_id: module.vpc_sc_bootstrap.google_access_context_manager_service_perimeter.default
+    reason: "Dry-run only perimeter (use_explicit_dry_run_spec, spec block only); it enforces nothing, so accidental destroy loses no data"
+    expires: "2027-02-01"

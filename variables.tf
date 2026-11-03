@@ -49,7 +49,7 @@ variable "corp_ip_ranges" {
   default     = []
 
   validation {
-    condition     = alltrue([for cidr in var.corp_ip_ranges : can(regex("^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}(?:/(?:[0-9]|[12][0-9]|3[0-2]))?$", cidr)) && regex("^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}(?:/(?:[0-9]|[12][0-9]|3[0-2]))?$", cidr) != null])
+    condition     = alltrue([for cidr in var.corp_ip_ranges : can(cidrhost(cidr, 0))])
     error_message = "Each corp_ip_range must be a valid CIDR string."
   }
 }
