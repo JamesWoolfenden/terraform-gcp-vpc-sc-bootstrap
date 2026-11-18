@@ -1,31 +1,31 @@
 {
-  "scan_date": "2026-11-03T00:00:00Z",
-  "scan_path": ".",
   "category": "all",
   "findings": [
     {
-      "id": "HOLDEN_AI_001",
-      "status": "fixed",
-      "first_seen": "2026-11-03",
-      "last_seen": "2026-11-03",
-      "unresolved_since": null,
-      "suppression_reason": null,
-      "principle": "maintainability",
-      "severity": "INFO",
       "confidence": "high",
-      "title": "corp_ip_ranges validation accepts invalid IPs and bare addresses despite 'valid CIDR' message",
+      "explanation": "The regex bounds each octet only by digit count (so 999.999.999.999 passes) and makes the /mask optional (so a bare IP passes), while the error message promises a valid CIDR. Bad values are only rejected at apply time by the Access Context Manager API. The principle is a best fit; this is an input-validation clarity gap, not a security gap.",
       "file": "variables.tf",
+      "first_seen": "2026-11-03",
+      "fix": "condition     = alltrue([for cidr in var.corp_ip_ranges : can(cidrhost(cidr, 0))])",
+      "fixable": true,
+      "id": "HOLDEN_AI_001",
+      "last_seen": "2026-11-03",
       "line": 46,
-      "resource": "variable.corp_ip_ranges",
+      "principle": "maintainability",
       "related_resources": [
         "google_access_context_manager_access_level.corp"
       ],
-      "explanation": "The regex bounds each octet only by digit count (so 999.999.999.999 passes) and makes the /mask optional (so a bare IP passes), while the error message promises a valid CIDR. Bad values are only rejected at apply time by the Access Context Manager API. The principle is a best fit; this is an input-validation clarity gap, not a security gap.",
       "remediation": "Validate with cidrhost(), e.g. condition = alltrue([for c in var.corp_ip_ranges : can(cidrhost(c, 0))]), which rejects bad octets and requires the prefix length.",
-      "fixable": true,
-      "fix": "condition     = alltrue([for cidr in var.corp_ip_ranges : can(cidrhost(cidr, 0))])"
+      "resource": "variable.corp_ip_ranges",
+      "severity": "INFO",
+      "status": "fixed",
+      "suppression_reason": null,
+      "title": "corp_ip_ranges validation accepts invalid IPs and bare addresses despite 'valid CIDR' message",
+      "unresolved_since": null
     }
   ],
+  "scan_date": "2026-11-03T00:00:00Z",
+  "scan_path": ".",
   "suggested_policies": [],
   "suggested_suppressions": []
 }
